@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Leads - Consultor / Gerente / Diretor</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fb;
+            color: #333;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: 0 auto;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #1d3557;
+        }
+
+        .logo-box {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-box img {
+            height: 60px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .logo-text h1 {
+            font-size: 24px;
+            color: #1d3557;
+        }
+
+        .logo-text span {
+            display: block;
+            font-size: 13px;
+            color: #6c757d;
+            margin-top: 3px;
+        }
+
+        .perfil-box {
+            text-align: right;
+        }
+
+        .perfil-box label {
+            display: block;
+            font-size: 13px;
+            color: #6c757d;
+            margin-bottom: 5px;
+        }
+
+        .perfil-box select {
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 1px solid #ced4da;
+            font-size: 14px;
+        }
+
+        .stats-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            flex: 1;
+            min-width: 180px;
+            background-color: #ffffff;
+            border-radius: 10px;
+            padding: 12px 16px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: #6c757d;
+            margin-bottom: 5px;
+        }
+
+        .stat-value {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1d3557;
+        }
+
+        .stat-sub {
+            font-size: 11px;
+            color: #adb5bd;
+            margin-top: 3px;
+        }
+
+        .stat-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 11px;
+            margin-left: 5px;
+        }
+
+        .stat-pill.up {
+            background-color: #d8f5e0;
+            color: #2b8a3e;
+        }
+
+        .stat-pill.down {
+            background-color: #ffe3e3;
+            color: #c92a2a;
+        }
+
+        .layout-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background-color: #ffffff;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1d3557;
+        }
+
+        .card-subtitle {
+            font-size: 13px;
+            color: #6c757d;
+            margin-top: 2px;
+        }
+
+        .chip {
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            background-color: #e9ecef;
+            color: #495057;
+        }
+
+        .chip.consultor { background-color: #e3f2fd; color: #0d47a1; }
+        .chip.gerente   { background-color: #fff3cd; color: #856404; }
+        .chip.diretor   { background-color: #e8f5e9; color: #1b5e20; }
+
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 12px;
+        }
+
+        .form-group {
+            flex: 1;
+            min-width: 220px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #495057;
+            margin-bottom: 5px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 9px 11px;
+            border-radius: 6px;
+            border: 1px solid #ced4da;
+            font-size: 14px;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 70px;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #1d3557;
+            box-shadow: 0 0 0 2px rgba(13,110,253,0.15);
+        }
+
+        .badge-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .status-novo {
+            background-color: #e3f2fd;
+            color: #0d47a1;
+        }
+        .status-em_contato {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        .status-proposta {
+            background-color: #e0ecff;
+            color: #1d3557;
+        }
+        .status-fechado {
+            background-color: #d8f5e0;
+            color: #2b8a3e;
+        }
+        .status-perdido {
+            background-color: #ffe3e3;
+            color: #c92a2a;
+        }
+
+        .btn-row {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 6px;
+            padding: 8px 14px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: background-color 0.15s, transform 0.1s, box-shadow 0.1s;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+        }
+
+        .btn-primary {
+            background-color: #1d3557;
+            color: #ffffff;
+        }
+
+        .btn-secondary {
+            background-color: #e9ecef;
+            color: #495057;
+        }
+
+        .btn-danger {
+            background-color: #e03131;
+            color: #ffffff;
+        }
+
+        .btn-ghost {
+            background-color: transparent;
+            color: #495057;
+        }
+
+        .filters-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .filters-row .form-group {
+            min-width: 160px;
+        }
+
+        .leads-list {
+            max-height: 380px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+
+        .lead-card {
+            border-radius: 8px;
+            border: 1px solid #edf0f5;
+            padding: 10px 12px;
+            margin-bottom: 10px;
+            background-color: #ffffff;
+        }
+
+        .lead-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 4px;
+        }
+
+        .lead-name {
+            font-weight: 600;
+            font-size: 15px;
+            color: #1d3557;
+        }
+
+        .lead-meta {
+            font-size: 11px;
+            color: #6c757d;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+
+        .lead-meta i {
+            margin-right: 3px;
+        }
+
+        .lead-notes {
+            font-size: 12px;
+            color: #495057;
+            margin-top: 4px;
+        }
+
+        .lead-actions {
+            display: flex;
+            gap: 6px;
+            margin-top: 6px;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+            gap: 15px;
+            margin-top: 8px;
+        }
+
+        .chart-bar-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .chart-label {
+            width: 90px;
+            font-size: 12px;
+            color: #495057;
+        }
+
+        .chart-bar {
+            flex: 1;
+            height: 12px;
+            background-color: #edf0f5;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .chart-bar-fill {
+            height: 100%;
+            border-radius: 999px;
+        }
+
+        .chart-bar-fill.novo       { background-color: #90caf9; }
+        .chart-bar-fill.em_contato { background-color: #ffd54f; }
+        .chart-bar-fill.proposta   { background-color: #a5b4fc; }
+        .chart-bar-fill.fechado    { background-color: #66bb6a; }
+        .chart-bar-fill.perdido    { background-color: #ef9a9a; }
+
+        .chart-value {
+            width: 55px;
+            text-align: right;
+            font-size: 11px;
+            color: #6c757d;
+        }
+
+        .kpi-list {
+            list-style: none;
+            font-size: 12px;
+            color: #495057;
+        }
+
+        .kpi-list li {
+            margin-bottom: 5px;
+        }
+
+        .kpi-list span {
+            font-weight: 600;
+            color: #1d3557;
+        }
+
+        footer {
+            margin-top: 20px;
+            padding-top: 12px;
+            border-top: 1px solid #dee2e6;
+            font-size: 11px;
+            color: #adb5bd;
+            text-align: center;
+        }
+
+        .tag-empty {
+            text-align: center;
+            font-size: 13px;
+            color: #adb5bd;
+            padding: 20px 10px;
+        }
+
+        @media (max-width: 900px) {
+            .layout-grid,
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .perfil-box {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <div class="logo-box">
+            <img src="https://i.pinimg.com/736x/7f/c5/bd/7fc5bd1b54decf903b6478061724b09a.jpg" alt="Logo">
+            <div class="logo-text">
+                <h1>Sistema de Leads</h1>
+                <span>Consultor preenche • Gerente gerencia • Diretor acompanha</span>
+            </div>
+        </div>
+        <div class="perfil-box">
+            <label for="perfilSelect">Perfil de Acesso</label>
+            <select id="perfilSelect">
+                <option value="consultor">Consultor</option>
+                <option value="gerente">Gerente</option>
+                <option value="diretor">Diretor</option>
+            </select>
+        </div>
+    </header>
+
+    <div class="stats-bar">
+        <div class="stat-card">
+            <div class="stat-label">Total de Leads</div>
+            <div class="stat-value" id="statTotalLeads">0</div>
+            <div class="stat-sub">Base consolidada</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Leads em Proposta</div>
+            <div class="stat-value" id="statProposta">0</div>
+            <div class="stat-sub">Na etapa de negociação</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">
+                Leads Fechados
+                <span class="stat-pill up" id="statConversaoPill"><i class="fa-solid fa-arrow-trend-up"></i><span id="statConversao">0%</span></span>
+            </div>
+            <div class="stat-value" id="statFechado">0</div>
+            <div class="stat-sub">Taxa sobre o total</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Leads do Mês</div>
+            <div class="stat-value" id="statMes">0</div>
+            <div class="stat-sub" id="statMesLabel"></div>
+        </div>
+    </div>
+
+    <div class="layout-grid">
+        <!-- CONSULTOR - FORMULÁRIO -->
+        <section class="card section-consultor">
+            <div class="card-header">
+                <div>
+                    <div class="card-title">Cadastro de Lead</div>
+                    <div class="card-subtitle">Consultor registra todas as visitas e contatos</div>
+                </div>
+                <span class="chip consultor"><i class="fa-solid fa-user-tie"></i> Consultor</span>
+            </div>
+
+            <form id="leadForm">
+                <input type="hidden" id="leadId">
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="consultorNome">Consultor Responsável</label>
+                        <input type="text" id="consultorNome" placeholder="Nome do consultor">
+                    </div>
+                    <div class="form-group">
+                        <label for="dataVisita">Data da Visita</label>
+                        <input type="date" id="dataVisita">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nomeLead">Nome do Lead</label>
+                        <input type="text" id="nomeLead" placeholder="Nome da pessoa ou empresa">
+                    </div>
+                    <div class="form-group">
+                        <label for="telefoneLead">Telefone</label>
+                        <input type="tel" id="telefoneLead" placeholder="(00) 00000-0000">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="emailLead">E-mail</label>
+                        <input type="email" id="emailLead" placeholder="lead@exemplo.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="origemLead">Origem do Lead</label>
+                        <select id="origemLead">
+                            <option value="">Selecione</option>
+                            <option value="Indicação">Indicação</option>
+                            <option value="Visita Presencial">Visita Presencial</option>
+                            <option value="Telefone">Telefone</option>
+                            <option value="Instagram">Instagram</option>
+                            <option value="Google">Google</option>
+                            <option value="Feira / Evento">Feira / Evento</option>
+                            <option value="Outro">Outro</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group" style="flex: 2;">
+                        <label for="enderecoLead">Endereço da Visita</label>
+                        <input type="text" id="enderecoLead" placeholder="Rua, número, bairro, cidade, UF">
+                    </div>
+                    <div class="form-group">
+                        <label for="statusLead">Status / Etapa</label>
+                        <select id="statusLead">
+                            <option value="novo">Novo</option>
+                            <option value="em_contato">Em contato</option>
+                            <option value="proposta">Proposta enviada</option>
+                            <option value="fechado">Fechado</option>
+                            <option value="perdido">Perdido</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="observacoesLead">Observações</label>
+                    <textarea id="observacoesLead" placeholder="Resumo da visita, dores do cliente, próximos passos..."></textarea>
+                </div>
+
+                <div class="btn-row">
+                    <button type="button" class="btn btn-secondary" id="btnLimparForm">
+                        <i class="fa-solid fa-rotate-left"></i> Limpar
+                    </button>
+                    <button type="submit" class="btn btn-primary" id="btnSalvarLead">
+                        <i class="fa-solid fa-floppy-disk"></i> Salvar lead
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- GERENTE - GESTÃO DE BASE -->
+        <section class="card section-gerente">
+            <div class="card-header">
+                <div>
+                    <div class="card-title">Base de Leads</div>
+                    <div class="card-subtitle">Gerente filtra, edita e organiza a carteira</div>
+                </div>
+                <span class="chip gerente"><i class="fa-solid fa-user-gear"></i> Gerente</span>
+            </div>
+
+            <div class="filters-row">
+                <div class="form-group">
+                    <label for="filtroStatus">Status</label>
+                    <select id="filtroStatus">
+                        <option value="">Todos</option>
+                        <option value="novo">Novo</option>
+                        <option value="em_contato">Em contato</option>
+                        <option value="proposta">Proposta enviada</option>
+                        <option value="fechado">Fechado</option>
+                        <option value="perdido">Perdido</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="filtroConsultor">Consultor</label>
+                    <input type="text" id="filtroConsultor" placeholder="Nome do consultor">
+                </div>
+                <div class="form-group">
+                    <label for="filtroTexto">Busca geral</label>
+                    <input type="text" id="filtroTexto" placeholder="Nome, telefone, e-mail, endereço...">
+                </div>
+            </div>
+
+            <div class="filters-row">
+                <div class="form-group">
+                    <label for="filtroDataInicio">Data visita (início)</label>
+                    <input type="date" id="filtroDataInicio">
+                </div>
+                <div class="form-group">
+                    <label for="filtroDataFim">Data visita (fim)</label>
+                    <input type="date" id="filtroDataFim">
+                </div>
+                <div class="form-group">
+                    <label>&nbsp;</label>
+                    <button class="btn btn-ghost" id="btnLimparFiltros">
+                        <i class="fa-solid fa-eraser"></i> Limpar filtros
+                    </button>
+                </div>
+            </div>
+
+            <div class="leads-list" id="listaLeads">
+                <!-- Cards de leads via JS -->
+            </div>
+        </section>
+    </div>
+
+    <!-- DIRETOR - DASHBOARD -->
+    <section class="card section-diretor">
+        <div class="card-header">
+            <div>
+                <div class="card-title">Dashboard Executivo</div>
+                <div class="card-subtitle">Visão consolidada para diretoria</div>
+            </div>
+            <span class="chip diretor"><i class="fa-solid fa-user-tie"></i> Diretor</span>
+        </div>
+
+        <div class="dashboard-grid">
+            <div>
+                <h4 style="font-size:14px; color:#495057; margin-bottom:8px;">Distribuição por Status</h4>
+                <div id="chartStatus">
+                    <!-- Linhas de barras via JS -->
+                </div>
+            </div>
+            <div>
+                <h4 style="font-size:14px; color:#495057; margin-bottom:8px;">Indicadores-chave</h4>
+                <ul class="kpi-list" id="kpiList">
+                    <!-- KPIs via JS -->
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        Sistema simples de CRM de Leads em HTML + JS • Dados salvos no navegador via localStorage
+    </footer>
+</div>
+
+<script>
+    // ---------- MODELO DE DADOS ----------
+    // lead = {
+    //   id, consultor, dataVisita, nome, telefone, email, origem,
+    //   endereco, status, observacoes, criadoEm
+    // }
+
+    const STORAGE_KEY = 'crmLeadsMultiNivel';
+
+    let leads = [];
+    let leadEmEdicaoId = null;
+
+    // ---------- HELPERS ----------
+    function carregarLeads() {
+        const salvo = localStorage.getItem(STORAGE_KEY);
+        if (salvo) {
+            try {
+                leads = JSON.parse(salvo);
+            } catch (e) {
+                leads = [];
+            }
+        }
+    }
+
+    function salvarLeads() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(leads));
+    }
+
+    function formatarDataBrasileira(isoDate) {
+        if (!isoDate) return '-';
+        const [ano, mes, dia] = isoDate.split('-');
+        if (!ano || !mes || !dia) return isoDate;
+        return `${dia}/${mes}/${ano}`;
+    }
+
+    function getMesAtualLabel() {
+        const meses = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun',
+            'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+        const hoje = new Date();
+        return `${meses[hoje.getMonth()]} / ${hoje.getFullYear()}`;
+    }
+
+    function filtrarLeads() {
+        const status = document.getElementById('filtroStatus').value;
+        const consultor = document.getElementById('filtroConsultor').value.trim().toLowerCase();
+        const texto = document.getElementById('filtroTexto').value.trim().toLowerCase();
+        const dataInicio = document.getElementById('filtroDataInicio').value;
+        const dataFim = document.getElementById('filtroDataFim').value;
+
+        return leads.filter(l => {
+            if (status && l.status !== status) return false;
+
+            if (consultor &&
+                !(l.consultor || '').toLowerCase().includes(consultor)) return false;
+
+            if (texto) {
+                const campo = [
+                    l.nome, l.telefone, l.email, l.endereco,
+                    l.consultor, l.origem, l.observacoes
+                ].join(' ').toLowerCase();
+                if (!campo.includes(texto)) return false;
+            }
+
+            if (dataInicio) {
+                if (!l.dataVisita || l.dataVisita < dataInicio) return false;
+            }
+            if (dataFim) {
+                if (!l.dataVisita || l.dataVisita > dataFim) return false;
+            }
+
+            return true;
+        });
+    }
+
+    function contarPorStatus() {
+        const cont = {
+            novo: 0,
+            em_contato: 0,
+            proposta: 0,
+            fechado: 0,
+            perdido: 0
+        };
+        leads.forEach(l => {
+            if (cont[l.status] !== undefined) cont[l.status]++;
+        });
+        return cont;
+    }
+
+    function leadsDoMesAtual() {
+        const hoje = new Date();
+        const ano = hoje.getFullYear();
+        const mes = hoje.getMonth() + 1;
+        const mesStr = mes.toString().padStart(2, '0');
+
+        return leads.filter(l => {
+            if (!l.dataVisita) return false;
+            const [a, m] = l.dataVisita.split('-');
+            return parseInt(a) === ano && m === mesStr;
+        });
+    }
+
+    function statusLabel(status) {
+        switch (status) {
+            case 'novo': return 'Novo';
+            case 'em_contato': return 'Em contato';
+            case 'proposta': return 'Proposta enviada';
+            case 'fechado': return 'Fechado';
+            case 'perdido': return 'Perdido';
+            default: return status;
+        }
+    }
+
+    function statusBadgeClass(status) {
+        return 'badge-status status-' + status;
+    }
+
+    // ---------- RENDERIZAÇÃO ----------
+    function renderizarLeads() {
+        const container = document.getElementById('listaLeads');
+        container.innerHTML = '';
+
+        const lista = filtrarLeads();
+
+        if (lista.length === 0) {
+            container.innerHTML = '<div class="tag-empty">Nenhum lead encontrado com os filtros atuais.</div>';
+            return;
+        }
+
+        lista
+            .sort((a, b) => (b.criadoEm || '').localeCompare(a.criadoEm || ''))
+            .forEach(l => {
+                const card = document.createElement('div');
+                card.className = 'lead-card';
+
+                card.innerHTML = `
+                    <div class="lead-header">
+                        <div class="lead-name">${l.nome || '(Sem nome)'}</div>
+                        <span class="${statusBadgeClass(l.status)}">
+                            <i class="fa-solid fa-circle"></i> ${statusLabel(l.status)}
+                        </span>
+                    </div>
+                    <div class="lead-meta">
+                        ${l.consultor ? `<span><i class="fa-solid fa-user-tie"></i> ${l.consultor}</span>` : ''}
+                        ${l.dataVisita ? `<span><i class="fa-solid fa-calendar-day"></i> ${formatarDataBrasileira(l.dataVisita)}</span>` : ''}
+                        ${l.telefone ? `<span><i class="fa-solid fa-phone"></i> ${l.telefone}</span>` : ''}
+                        ${l.email ? `<span><i class="fa-solid fa-envelope"></i> ${l.email}</span>` : ''}
+                        ${l.origem ? `<span><i class="fa-solid fa-bullseye"></i> ${l.origem}</span>` : ''}
+                    </div>
+                    ${l.endereco ? `<div class="lead-meta"><span><i class="fa-solid fa-location-dot"></i> ${l.endereco}</span></div>` : ''}
+                    ${l.observacoes ? `<div class="lead-notes">${l.observacoes}</div>` : ''}
+                    <div class="lead-actions">
+                        <button class="btn btn-secondary btn-sm" onclick="editarLead(${l.id})">
+                            <i class="fa-solid fa-pen"></i> Editar
+                        </button>
+                        <button class="btn btn-secondary btn-sm" onclick="alterarStatusLead(${l.id})">
+                            <i class="fa-solid fa-arrow-right-arrow-left"></i> Mudar status
+                        </button>
+                        <button class="btn btn-danger btn-sm" onclick="excluirLead(${l.id})">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+    }
+
+    function renderizarStats() {
+        const total = leads.length;
+        const porStatus = contarPorStatus();
+        const fechados = porStatus.fechado || 0;
+        const propostas = porStatus.proposta || 0;
+        const doMes = leadsDoMesAtual().length;
+
+        document.getElementById('statTotalLeads').textContent = total;
+        document.getElementById('statProposta').textContent = propostas;
+        document.getElementById('statFechado').textContent = fechados;
+        document.getElementById('statMes').textContent = doMes;
+        document.getElementById('statMesLabel').textContent = getMesAtualLabel();
+
+        let conversao = 0;
+        if (total > 0) conversao = (fechados / total) * 100;
+        document.getElementById('statConversao').textContent = conversao.toFixed(1) + '%';
+    }
+
+    function renderizarDashboard() {
+        const chartContainer = document.getElementById('chartStatus');
+        const kpiList = document.getElementById('kpiList');
+        chartContainer.innerHTML = '';
+        kpiList.innerHTML = '';
+
+        const porStatus = contarPorStatus();
+        const total = leads.length || 1; // evitar divisão por zero
+
+        const ordem = ['novo', 'em_contato', 'proposta', 'fechado', 'perdido'];
+
+        ordem.forEach(st => {
+            const qtd = porStatus[st] || 0;
+            const perc = (qtd / total) * 100;
+
+            const row = document.createElement('div');
+            row.className = 'chart-bar-row';
+            row.innerHTML = `
+                <div class="chart-label">${statusLabel(st)}</div>
+                <div class="chart-bar">
+                    <div class="chart-bar-fill ${st}" style="width:${perc}%;"></div>
+                </div>
+                <div class="chart-value">${qtd} (${perc.toFixed(1)}%)</div>
+            `;
+            chartContainer.appendChild(row);
+        });
+
+        const doMes = leadsDoMesAtual().length;
+        const fechados = porStatus.fechado || 0;
+        const perdidos = porStatus.perdido || 0;
+        const taxaFechamento = total > 0 ? (fechados / total) * 100 : 0;
+        const taxaPerda = total > 0 ? (perdidos / total) * 100 : 0;
+        const emContato = porStatus.em_contato || 0;
+        const propostas = porStatus.proposta || 0;
+
+        const itens = [
+            [`Leads totais`, total],
+            [`Leads do mês (${getMesAtualLabel()})`, doMes],
+            [`Taxa de fechamento`, taxaFechamento.toFixed(1) + '%'],
+            [`Taxa de perda`, taxaPerda.toFixed(1) + '%'],
+            [`Leads em contato`, emContato],
+            [`Leads em proposta`, propostas]
+        ];
+
+        itens.forEach(([label, valor]) => {
+            const li = document.createElement('li');
+            li.innerHTML = `${label}: <span>${valor}</span>`;
+            kpiList.appendChild(li);
+        });
+    }
+
+    // ---------- FORM / CRUD ----------
+    function limparFormulario() {
+        leadEmEdicaoId = null;
+        document.getElementById('leadId').value = '';
+        document.getElementById('consultorNome').value = '';
+        document.getElementById('dataVisita').value = '';
+        document.getElementById('nomeLead').value = '';
+        document.getElementById('telefoneLead').value = '';
+        document.getElementById('emailLead').value = '';
+        document.getElementById('origemLead').value = '';
+        document.getElementById('enderecoLead').value = '';
+        document.getElementById('statusLead').value = 'novo';
+        document.getElementById('observacoesLead').value = '';
+
+        document.getElementById('btnSalvarLead').innerHTML =
+            '<i class="fa-solid fa-floppy-disk"></i> Salvar lead';
+    }
+
+    function preencherFormulario(lead) {
+        document.getElementById('leadId').value = lead.id;
+        document.getElementById('consultorNome').value = lead.consultor || '';
+        document.getElementById('dataVisita').value = lead.dataVisita || '';
+        document.getElementById('nomeLead').value = lead.nome || '';
+        document.getElementById('telefoneLead').value = lead.telefone || '';
+        document.getElementById('emailLead').value = lead.email || '';
+        document.getElementById('origemLead').value = lead.origem || '';
+        document.getElementById('enderecoLead').value = lead.endereco || '';
+        document.getElementById('statusLead').value = lead.status || 'novo';
+        document.getElementById('observacoesLead').value = lead.observacoes || '';
+
+        document.getElementById('btnSalvarLead').innerHTML =
+            '<i class="fa-solid fa-pen"></i> Atualizar lead';
+    }
+
+    function salvarLead(event) {
+        event.preventDefault();
+
+        const idHidden = document.getElementById('leadId').value;
+        const leadData = {
+            consultor: document.getElementById('consultorNome').value.trim(),
+            dataVisita: document.getElementById('dataVisita').value,
+            nome: document.getElementById('nomeLead').value.trim(),
+            telefone: document.getElementById('telefoneLead').value.trim(),
+            email: document.getElementById('emailLead').value.trim(),
+            origem: document.getElementById('origemLead').value,
+            endereco: document.getElementById('enderecoLead').value.trim(),
+            status: document.getElementById('statusLead').value,
+            observacoes: document.getElementById('observacoesLead').value.trim()
+        };
+
+        if (idHidden) {
+            // edição
+            const idx = leads.findIndex(l => l.id === parseInt(idHidden));
+            if (idx !== -1) {
+                leads[idx] = {
+                    ...leads[idx],
+                    ...leadData
+                };
+            }
+        } else {
+            // novo
+            const novoId = leads.length > 0 ? Math.max(...leads.map(l => l.id)) + 1 : 1;
+            leads.push({
+                id: novoId,
+                criadoEm: new Date().toISOString(),
+                ...leadData
+            });
+        }
+
+        salvarLeads();
+        renderizarLeads();
+        renderizarStats();
+        renderizarDashboard();
+        limparFormulario();
+        alert('Lead salvo com sucesso.');
+    }
+
+    function editarLead(id) {
+        const lead = leads.find(l => l.id === id);
+        if (!lead) return;
+        leadEmEdicaoId = id;
+        preencherFormulario(lead);
+
+        // rolar até o formulário
+        document.querySelector('.section-consultor').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function excluirLead(id) {
+        if (!confirm('Tem certeza que deseja excluir este lead?')) return;
+        leads = leads.filter(l => l.id !== id);
+        salvarLeads();
+        renderizarLeads();
+        renderizarStats();
+        renderizarDashboard();
+    }
+
+    function alterarStatusLead(id) {
+        const lead = leads.find(l => l.id === id);
+        if (!lead) return;
+
+        const ordem = ['novo', 'em_contato', 'proposta', 'fechado', 'perdido'];
+        const idx = ordem.indexOf(lead.status);
+        const novoStatus = ordem[(idx + 1) % ordem.length];
+        lead.status = novoStatus;
+
+        salvarLeads();
+        renderizarLeads();
+        renderizarStats();
+        renderizarDashboard();
+    }
+
+    // ---------- PERFIL / VISUALIZAÇÃO ----------
+    function atualizarVisibilidadePerfil() {
+        const perfil = document.getElementById('perfilSelect').value;
+        const secConsultor = document.querySelector('.section-consultor');
+        const secGerente = document.querySelector('.section-gerente');
+        const secDiretor = document.querySelector('.section-diretor');
+
+        secConsultor.style.display = (perfil === 'consultor' || perfil === 'gerente') ? 'block' : 'none';
+        secGerente.style.display = (perfil === 'gerente') ? 'block' : 'none';
+        secDiretor.style.display = (perfil === 'diretor') ? 'block' : 'none';
+    }
+
+    // ---------- EVENTOS ----------
+    document.addEventListener('DOMContentLoaded', () => {
+        carregarLeads();
+        renderizarLeads();
+        renderizarStats();
+        renderizarDashboard();
+        atualizarVisibilidadePerfil();
+
+        document.getElementById('leadForm').addEventListener('submit', salvarLead);
+        document.getElementById('btnLimparForm').addEventListener('click', limparFormulario);
+
+        document.getElementById('filtroStatus').addEventListener('change', renderizarLeads);
+        document.getElementById('filtroConsultor').addEventListener('input', renderizarLeads);
+        document.getElementById('filtroTexto').addEventListener('input', renderizarLeads);
+        document.getElementById('filtroDataInicio').addEventListener('change', renderizarLeads);
+        document.getElementById('filtroDataFim').addEventListener('change', renderizarLeads);
+
+        document.getElementById('btnLimparFiltros').addEventListener('click', () => {
+            document.getElementById('filtroStatus').value = '';
+            document.getElementById('filtroConsultor').value = '';
+            document.getElementById('filtroTexto').value = '';
+            document.getElementById('filtroDataInicio').value = '';
+            document.getElementById('filtroDataFim').value = '';
+            renderizarLeads();
+        });
+
+        document.getElementById('perfilSelect').addEventListener('change', atualizarVisibilidadePerfil);
+    });
+
+    // Expor funções de ação para os botões inline
+    window.editarLead = editarLead;
+    window.excluirLead = excluirLead;
+    window.alterarStatusLead = alterarStatusLead;
+</script>
+</body>
+</html>
